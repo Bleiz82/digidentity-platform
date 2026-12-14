@@ -162,12 +162,7 @@ jobs:
 
       - name: Run golden evals
         working-directory: apps/api
-        run: |
-          if [ -f tests/test_real_estate_golden.py ]; then
-            uv run pytest tests/test_real_estate_golden.py -q
-          else
-            echo "Golden eval file not found — skipping"
-          fi
+        run: uv run pytest tests/test_real_estate_golden.py -q
 
   eval-dental-luxury:
     name: Eval — dental-luxury
